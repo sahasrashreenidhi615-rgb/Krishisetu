@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fertilizer Recommendation - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Fertilizer Recommendation</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-droplet"></i> Fertilizer Recommendation Engine
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Get personalized fertilizer recommendations based on soil analysis</p>
+
+          <form id="fertilizerForm">
+            <div class="form-group">
+              <label class="form-label" for="crop">Crop Type</label>
+              <select id="crop" name="crop" class="form-select" required>
+                <option value="">Select Crop</option>
+                <option value="wheat">Wheat</option>
+                <option value="rice">Rice</option>
+                <option value="corn">Corn</option>
+                <option value="sugarcane">Sugarcane</option>
+                <option value="cotton">Cotton</option>
+                <option value="vegetable">Vegetables</option>
+                <option value="pulse">Pulses</option>
+              </select>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label" for="nitrogen">Nitrogen Level (mg/kg)</label>
+                <input type="number" id="nitrogen" name="nitrogen" class="form-input" placeholder="0" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phosphorus">Phosphorus Level (mg/kg)</label>
+                <input type="number" id="phosphorus" name="phosphorus" class="form-input" placeholder="0" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="potassium">Potassium Level (mg/kg)</label>
+                <input type="number" id="potassium" name="potassium" class="form-input" placeholder="0" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="soilType">Soil Type</label>
+                <select id="soilType" name="soilType" class="form-select" required>
+                  <option value="">Select Type</option>
+                  <option value="loamy">Loamy</option>
+                  <option value="clay">Clay</option>
+                  <option value="sandy">Sandy</option>
+                  <option value="silt">Silt</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="area">Farm Area (hectares)</label>
+                <input type="number" id="area" name="area" class="form-input" placeholder="0" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="season">Growing Stage</label>
+                <select id="season" name="season" class="form-select" required>
+                  <option value="">Select Stage</option>
+                  <option value="germination">Germination</option>
+                  <option value="vegetative">Vegetative</option>
+                  <option value="flowering">Flowering</option>
+                  <option value="fruiting">Fruiting</option>
+                  <option value="maturity">Maturity</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-flask"></i> Get Recommendation
+              </button>
+              <button type="reset" class="btn btn-outline">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="resultContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('fertilizer');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+    });
+
+    document.getElementById('fertilizerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertContainer = document.getElementById('alertContainer');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const resultContainer = document.getElementById('resultContainer');
+
+      if (!validateForm(e.target)) return;
+
+      setButtonLoading(submitBtn, true);
+      app.showLoading(resultContainer);
+
+      try {
+        const response = await app.apiCall('/fertilizer/recommend', 'GET');
+
+        const recommendations = (response?.recommendations || response?.data?.recommendations || []);
+        const message = response?.message || '';
+        
+        if (recommendations.length === 0 && message.includes('healthy')) {
+          const resultHTML = `
+            <div class="result-section">
+              <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <i class="fas fa-check-circle" style="font-size: 32px; color: #4CAF50; margin-right: 15px;"></i>
+                <div>
+                  <div class="result-label">Soil Status</div>
+                  <div class="result-value">Healthy</div>
+                </div>
+              </div>
+              <div class="result-item">
+                <div style="padding: 20px; background: #E8F5E9; border-radius: 8px; text-align: center; color: #2E7D32;">
+                  Your soil is healthy. No additional fertilizer needed at this time.
+                </div>
+              </div>
+            </div>
+          `;
+          resultContainer.innerHTML = resultHTML;
+          return;
+        }
+
+        const fertilizersHTML = recommendations.map((fert, idx) => `
+          <div class="result-item">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div class="result-label">Fertilizer ${idx + 1}</div>
+                <div class="result-value">${fert}</div>
+              </div>
+              <span class="scheme-badge" style="background: var(--primary-green); color: white; padding: 6px 12px; border-radius: 4px;">Recommended</span>
+            </div>
+          </div>
+        `).join('');
+
+        const resultHTML = `
+          <div class="result-section">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+              <i class="fas fa-flask" style="font-size: 32px; color: var(--primary-green); margin-right: 15px;"></i>
+              <div>
+                <div class="result-label">Recommended Fertilizers</div>
+                <div class="result-value">${recommendations.length} Needed</div>
+              </div>
+            </div>
+            
+            ${fertilizersHTML}
+
+            <div class="result-item" style="background: #FFF3E0; padding: 15px; border-radius: 8px;">
+              <div class="result-label">Recommendation Note</div>
+              <div style="color: var(--text-light); font-size: 14px; margin-top: 8px;">Based on your soil data analysis</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Application Timeline</div>
+              <div class="result-value">${response.timeline || 'Follow crop calendar'}</div>
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; justify-content: center;">
+              <i class="fas fa-shopping-cart"></i> Order Fertilizers
+            </button>
+          </div>
+        `;
+
+        resultContainer.innerHTML = resultHTML;
+        app.showAlert(alertContainer, 'Recommendation generated successfully!', 'success');
+      } catch (error) {
+        resultContainer.innerHTML = '';
+        app.showAlert(alertContainer, 'Failed to get recommendation', 'danger');
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

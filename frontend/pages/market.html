@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Market Prices</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-chart-line"></i> Market Price Intelligence
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Real-time market prices and trends for your crops</p>
+
+          <form id="marketForm" style="margin-bottom: 30px;">
+            <div class="grid grid-3">
+              <div class="form-group">
+                <label class="form-label" for="crop">Crop</label>
+                <select id="crop" name="crop" class="form-select" required>
+                  <option value="">Select Crop</option>
+                  <option value="wheat">Wheat</option>
+                  <option value="rice">Rice</option>
+                  <option value="corn">Corn</option>
+                  <option value="sugarcane">Sugarcane</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="potato">Potato</option>
+                  <option value="tomato">Tomato</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="state">State/Region</label>
+                <select id="state" name="state" class="form-select" required>
+                  <option value="">Select State</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="punjab">Punjab</option>
+                  <option value="haryana">Haryana</option>
+                  <option value="madhya-pradesh">Madhya Pradesh</option>
+                  <option value="uttar-pradesh">Uttar Pradesh</option>
+                  <option value="karnataka">Karnataka</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="quantity">Quantity (Quintal)</label>
+                <input type="number" id="quantity" name="quantity" class="form-input" placeholder="50" min="0" step="1">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-search"></i> Check Prices
+            </button>
+          </form>
+        </div>
+
+        <div id="resultContainer"></div>
+
+        <div class="grid grid-2" style="margin-top: 30px;">
+          <div class="card">
+            <div class="card-title">
+              <i class="fas fa-arrow-trend-up"></i> Today's Top Prices
+            </div>
+            <div id="topPrices">
+              <div style="padding: 20px; text-align: center; color: var(--text-light);">Loading...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <i class="fas fa-history"></i> Price Trends
+            </div>
+            <div id="trends">
+              <div style="padding: 20px; text-align: center; color: var(--text-light);">Select a crop to view trends</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('market');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+      loadTopPrices();
+    });
+
+    function loadTopPrices() {
+      const topPrices = document.getElementById('topPrices');
+      const pricesHTML = `
+        <div class="result-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div><div class="result-label">Wheat</div><div class="result-value">₹2,150/Quintal</div></div>
+            <span style="color: #4CAF50; font-weight: 600;"><i class="fas fa-arrow-up"></i> 2.5%</span>
+          </div>
+        </div>
+        <div class="result-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div><div class="result-label">Rice</div><div class="result-value">₹1,950/Quintal</div></div>
+            <span style="color: #4CAF50; font-weight: 600;"><i class="fas fa-arrow-up"></i> 1.2%</span>
+          </div>
+        </div>
+        <div class="result-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div><div class="result-label">Cotton</div><div class="result-value">₹6,850/Quintal</div></div>
+            <span style="color: #E74C3C; font-weight: 600;"><i class="fas fa-arrow-down"></i> 0.8%</span>
+          </div>
+        </div>
+      `;
+      topPrices.innerHTML = pricesHTML;
+    }
+
+    document.getElementById('marketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resultContainer = document.getElementById('resultContainer');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const crop = document.getElementById('crop').value;
+      const state = document.getElementById('state').value;
+      const quantity = document.getElementById('quantity').value || 50;
+
+      setButtonLoading(submitBtn, true);
+      app.showLoading(resultContainer);
+
+      try {
+        const response = await app.apiCall(`/market/prices?crop=${crop}&state=${state}`, 'GET');
+
+        const totalValue = (response.current_price || 2000) * quantity;
+        const resultHTML = `
+          <div class="result-section">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+              <i class="fas fa-chart-line" style="font-size: 32px; color: var(--primary-green); margin-right: 15px;"></i>
+              <div>
+                <div class="result-label">Current Market Price</div>
+                <div class="result-value">₹${response.current_price || '2000'}/Quintal</div>
+              </div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">Your Harvest Value</div>
+              <div class="result-value">₹${totalValue.toLocaleString('en-IN')}</div>
+              <div class="result-confidence">For ${quantity} quintal of ${crop}</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Today's High</div>
+              <div class="result-value">₹${response.high_price || response.current_price || '2000'}</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Today's Low</div>
+              <div class="result-value">₹${response.low_price || response.current_price || '2000'}</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Weekly Average</div>
+              <div class="result-value">₹${response.average_price || response.current_price || '2000'}</div>
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; justify-content: center;">
+              <i class="fas fa-handshake"></i> Find Buyers
+            </button>
+          </div>
+        `;
+
+        resultContainer.innerHTML = resultHTML;
+
+        const trendsHTML = `
+          <div class="result-item">
+            <div class="result-label">7-Day Trend</div>
+            <div class="result-value" style="color: #4CAF50;">📈 Upward</div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">Best Price This Month</div>
+            <div class="result-value">₹${response.best_price || response.current_price || '2000'}</div>
+          </div>
+        `;
+        document.getElementById('trends').innerHTML = trendsHTML;
+      } catch (error) {
+        resultContainer.innerHTML = '';
+        app.showAlert(document.querySelector('.content-area'), 'Failed to fetch market prices', 'danger');
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

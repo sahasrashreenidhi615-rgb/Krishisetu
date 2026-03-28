@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schemes - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Government Schemes</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card" style="margin-bottom: 30px;">
+          <div class="card-title">
+            <i class="fas fa-file-contract"></i> Active Government Schemes
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Explore agricultural subsidy schemes and grants available to you</p>
+
+          <form id="filterForm">
+            <div class="grid grid-3">
+              <div class="form-group">
+                <label class="form-label" for="state">Your State</label>
+                <select id="state" name="state" class="form-select">
+                  <option value="">Select State</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="punjab">Punjab</option>
+                  <option value="haryana">Haryana</option>
+                  <option value="madhya-pradesh">Madhya Pradesh</option>
+                  <option value="uttar-pradesh">Uttar Pradesh</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="all">All India</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="type">Scheme Type</label>
+                <select id="type" name="type" class="form-select">
+                  <option value="">All Types</option>
+                  <option value="subsidy">Subsidy</option>
+                  <option value="loan">Loan</option>
+                  <option value="grant">Grant</option>
+                  <option value="insurance">Insurance</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="status">Status</label>
+                <select id="status" name="status" class="form-select">
+                  <option value="">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">
+              <i class="fas fa-search"></i> Search Schemes
+            </button>
+          </form>
+        </div>
+
+        <div id="schemesContainer" class="grid" style="gap: 20px;">
+          <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--text-light);">
+            <i class="fas fa-spinner" style="font-size: 32px; display: block; margin-bottom: 15px;"></i>
+            Loading schemes...
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('schemes');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+      loadSchemes();
+    });
+
+    async function loadSchemes() {
+      const container = document.getElementById('schemesContainer');
+      
+      try {
+        const response = await app.apiCall('/schemes/all', 'GET');
+        const schemes = Array.isArray(response) ? response : (response.schemes || []);
+
+        if (schemes.length === 0) {
+          container.innerHTML = '<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--text-light);">No schemes found</div>';
+          return;
+        }
+
+        container.innerHTML = schemes.map((scheme, idx) => `
+          <div class="scheme-card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+              <div class="scheme-title">${scheme.name || `Scheme ${idx + 1}`}</div>
+              <span class="scheme-badge">${scheme.type || 'Subsidy'}</span>
+            </div>
+            <div class="scheme-desc">${scheme.description || 'Beneficial agricultural scheme for farmers'}</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; padding: 15px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+              <div>
+                <div class="result-label">Benefit Amount</div>
+                <div style="font-weight: 600; color: var(--primary-green);">₹${scheme.amount ? scheme.amount.toLocaleString('en-IN') : '50,000'}+</div>
+              </div>
+              <div>
+                <div class="result-label">Application Deadline</div>
+                <div style="font-weight: 600;">${scheme.deadline || '31 Dec 2024'}</div>
+              </div>
+            </div>
+            <div style="margin-bottom: 15px;">
+              <div class="result-label">Eligibility</div>
+              <ul style="list-style: none; padding: 0; margin-top: 10px; color: var(--text-light); font-size: 13px; line-height: 1.8;">
+                <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>${scheme.eligibility_1 || 'Indian Farmer'}</li>
+                <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>${scheme.eligibility_2 || 'With valid BHU certificate'}</li>
+                <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>${scheme.eligibility_3 || 'Farm size requirement'}</li>
+              </ul>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="applyScheme('${scheme.name}')">
+                <i class="fas fa-paper-plane"></i> Apply Now
+              </button>
+              <button class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="learnMore('${scheme.name}')">
+                <i class="fas fa-info-circle"></i> Details
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        loadMockSchemes();
+      }
+    }
+
+    function loadMockSchemes() {
+      const container = document.getElementById('schemesContainer');
+      const mockSchemes = [
+        { name: 'PM Kisan Samman Nidhi', type: 'Cash Transfer', amount: 6000, deadline: '31 Dec 2024', desc: 'Direct income support to marginal and small farmers' },
+        { name: 'Pradhan Mantri Fasal Bima Yojana', type: 'Insurance', amount: 'Variable', deadline: '31 Dec 2024', desc: 'Crop insurance scheme for natural calamities' },
+        { name: 'Soil Health Card Scheme', type: 'Subsidy', amount: 0, deadline: '31 Dec 2024', desc: 'Free soil testing and health certificate' },
+        { name: 'Paramparagat Krishi Vikas Yojana', type: 'Grant', amount: 50000, deadline: '31 Dec 2024', desc: 'Organic farming promotion scheme' },
+        { name: 'National Agriculture Mission', type: 'Subsidy', amount: 'Variable', deadline: '31 Dec 2024', desc: 'Support for crop diversification' },
+        { name: 'Kisan Credit Card Scheme', type: 'Loan', amount: 'Upto 3L', deadline: 'Rolling', desc: 'Easy credit facility for farming and related activities' }
+      ];
+
+      container.innerHTML = mockSchemes.map((scheme, idx) => `
+        <div class="scheme-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+            <div class="scheme-title">${scheme.name}</div>
+            <span class="scheme-badge">${scheme.type}</span>
+          </div>
+          <div class="scheme-desc">${scheme.desc}</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; padding: 15px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+            <div>
+              <div class="result-label">Benefit Amount</div>
+              <div style="font-weight: 600; color: var(--primary-green);">₹${typeof scheme.amount === 'number' ? scheme.amount.toLocaleString() : scheme.amount}</div>
+            </div>
+            <div>
+              <div class="result-label">Application Deadline</div>
+              <div style="font-weight: 600;">${scheme.deadline}</div>
+            </div>
+          </div>
+          <div style="margin-bottom: 15px;">
+            <div class="result-label">Eligibility</div>
+            <ul style="list-style: none; padding: 0; margin-top: 10px; color: var(--text-light); font-size: 13px; line-height: 1.8;">
+              <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>Indian Farmer</li>
+              <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>Valid government ID</li>
+              <li><i class="fas fa-check" style="color: var(--primary-green); margin-right: 8px;"></i>Land ownership proof</li>
+            </ul>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="applyScheme('${scheme.name}')">
+              <i class="fas fa-paper-plane"></i> Apply Now
+            </button>
+            <button class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="learnMore('${scheme.name}')">
+              <i class="fas fa-info-circle"></i> Details
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyScheme(name) {
+      alert(`Application for: ${name}\n\nRedirecting to registration portal...`);
+    }
+
+    function learnMore(name) {
+      alert(`Details for: ${name}\n\nOpening official scheme page...`);
+    }
+
+    document.getElementById('filterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadSchemes();
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -128,10 +128,11 @@ def predict_disease():
                         INSERT INTO disease_alerts (farmer_id, disease_name, alert_date)
                         VALUES (%s, %s, NOW())
                     """, (farmer_id, disease))
-
+            
+            conn.commit()
         except Exception as e:
             print("Alert insert failed:", e)
-        # ===============================
+        # ================================
 
         return jsonify({
             "success": True,

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - KrishiSetu</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-section auth-left">
+    <div class="auth-left-content">
+
+      <!-- LOGO -->
+      <img src="../assets/logo.jpeg" alt="KrishiSetu Logo" style="width:120px; margin-bottom:20px;">
+
+      <h1 class="auth-tagline">Empowering Farmers Through Technology</h1>
+
+      <p class="auth-subtitle">
+        Modern solutions for agricultural excellence. Connect, learn, and grow with our intelligent platform.
+      </p>
+
+      <ul class="auth-features">
+        <li><i class="fas fa-check-circle"></i> Crop & Disease Detection</li>
+        <li><i class="fas fa-check-circle"></i> Market Intelligence</li>
+        <li><i class="fas fa-check-circle"></i> Expert Consultation</li>
+        <li><i class="fas fa-check-circle"></i> Real-time Weather Data</li>
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-section auth-right">
+    <div class="auth-form">
+
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle-form">Sign in to access your KrishiSetu account</p>
+
+      <form id="loginForm">
+
+        <!-- EMAIL -->
+         <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="input-group">
+            <input type="email" id="email" class="form-input" placeholder="Enter email" required>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+        </div>
+
+        <!-- PASSWORD -->
+         
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+            <i class="fas fa-lock input-icon"></i>
+          </div>
+        </div>
+
+        <!-- ALERT -->
+        <div id="alertContainer"></div>
+
+        <!-- BUTTON -->
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <!-- FOOTER -->
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="register.html">Create one</a></p>
+          <p><a href="forgot-password.html">Forgot your password?</a></p>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MAIN SCRIPT -->
+<script src="../js/app.js"></script>
+
+<!-- LOGIN LOGIC -->
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const alertContainer = document.getElementById('alertContainer');
+  const submitBtn = document.querySelector('button[type="submit"]');
+
+  if (!email || !password) {
+    app.showAlert(alertContainer, 'Please fill all fields', 'danger');
+    return;
+  }
+
+  setButtonLoading(submitBtn, true);
+
+  try {
+    const response = await fetch('http://127.0.0.1:5000/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem('userName', data.data.username);
+
+      app.showAlert(alertContainer, 'Login successful!', 'success');
+
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1000);
+
+    } else {
+      app.showAlert(alertContainer, data.message || 'Login failed', 'danger');
+    }
+
+  } catch (error) {
+    console.error(error);
+    app.showAlert(alertContainer, 'Connection error. Backend not reachable.', 'danger');
+  }
+
+  setButtonLoading(submitBtn, false);
+});
+</script>
+
+</body>
+</html>

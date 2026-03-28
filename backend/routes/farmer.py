@@ -179,6 +179,7 @@ def upsert_profile():
                     ),
                 )
 
+        conn.commit()
         return json_ok("Profile saved", 200)
 
     except DBConnectionError as e:

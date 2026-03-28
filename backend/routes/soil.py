@@ -109,6 +109,7 @@ def upsert_soil_data():
                     ),
                 )
 
+        conn.commit()
         return json_ok("Soil data saved", 200)
 
     except DBConnectionError as e:

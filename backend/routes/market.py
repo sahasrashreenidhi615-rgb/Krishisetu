@@ -50,7 +50,8 @@ def add_market_price():
                 """,
                 (crop_name, market_location, price),
             )
-
+        
+        conn.commit()
         return jsonify({"success": True, "message": "Market price added"}), 201
     except DBConnectionError as e:
         return json_error("DB connection failed", 500, detail=str(e))

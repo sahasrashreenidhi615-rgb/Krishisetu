@@ -1,13 +1,18 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 
 from config import Config
 from db import DBConnectionError, get_db_connection
 from routes import register_blueprints
 
-
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    app.secret_key = "super-secret-key"
+    CORS(app, supports_credentials=True)
+
+
 
     # Required order: config → init (DB is lazy) → blueprints
     register_blueprints(app)

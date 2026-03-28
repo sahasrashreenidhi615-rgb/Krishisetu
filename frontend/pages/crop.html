@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recommendation - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Crop Recommendation</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-leaf"></i> Crop Recommendation Engine
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Get personalized crop recommendations based on soil and environmental conditions</p>
+
+          <form id="cropForm">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label" for="nitrogen">Nitrogen Level (N)</label>
+                <input type="number" id="nitrogen" name="nitrogen" class="form-input" placeholder="mg/kg" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phosphorus">Phosphorus Level (P)</label>
+                <input type="number" id="phosphorus" name="phosphorus" class="form-input" placeholder="mg/kg" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="potassium">Potassium Level (K)</label>
+                <input type="number" id="potassium" name="potassium" class="form-input" placeholder="mg/kg" min="0" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ph">pH Value</label>
+                <input type="number" id="ph" name="ph" class="form-input" placeholder="0-14" min="0" max="14" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" name="temperature" class="form-input" placeholder="°C" min="-50" max="50" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" name="humidity" class="form-input" placeholder="0-100" min="0" max="100" step="0.1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" name="rainfall" class="form-input" placeholder="mm" min="0" step="1" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="season">Season</label>
+                <select id="season" name="season" class="form-select" required>
+                  <option value="">Select Season</option>
+                  <option value="kharif">Kharif (Monsoon)</option>
+                  <option value="rabi">Rabi (Winter)</option>
+                  <option value="summer">Summer</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-wand-magic-sparkles"></i> Get Recommendation
+              </button>
+              <button type="reset" class="btn btn-outline">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="resultContainer"></div>
+
+        <div id="seedRecommendationContainer" style="display: none; margin-top: 30px;">
+          <div class="card">
+            <div class="card-title">
+              <i class="fas fa-seedling"></i> Seed Recommendation
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 25px;">Select the recommended crop to view suitable seed varieties</p>
+
+            <form id="seedForm">
+              <div class="form-group">
+                <label class="form-label" for="seedCrop">Crop</label>
+                <select id="seedCrop" name="seedCrop" class="form-select" required>
+                  <option value="">Select Crop</option>
+                </select>
+              </div>
+
+              <div id="seedAlertContainer"></div>
+
+              <button type="submit" class="btn btn-secondary">
+                <i class="fas fa-search"></i> Find Seeds
+              </button>
+            </form>
+
+            <div id="seedResultContainer" style="margin-top: 25px;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('crop');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+    });
+
+    document.getElementById('cropForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertContainer = document.getElementById('alertContainer');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const resultContainer = document.getElementById('resultContainer');
+
+      if (!validateForm(e.target)) return;
+
+      setButtonLoading(submitBtn, true);
+      app.showLoading(resultContainer);
+
+      const formData = {
+        nitrogen: parseFloat(document.getElementById('nitrogen').value),
+        phosphorus: parseFloat(document.getElementById('phosphorus').value),
+        potassium: parseFloat(document.getElementById('potassium').value),
+        ph: parseFloat(document.getElementById('ph').value),
+        temperature: parseFloat(document.getElementById('temperature').value),
+        humidity: parseFloat(document.getElementById('humidity').value),
+        rainfall: parseFloat(document.getElementById('rainfall').value),
+        season: document.getElementById('season').value
+      };
+
+      try {
+        const response = await app.apiCall('/ai/crop-recommendation', 'POST', formData);
+        
+        // Safely extract crop from all possible response formats
+        const recommendedCrop = response?.data?.crop || response?.data?.recommended_crop || response?.crop || response?.recommended_crop || 'No result';
+        const resultHTML = `
+          <div class="result-section">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+              <i class="fas fa-leaf" style="font-size: 32px; color: var(--primary-green); margin-right: 15px;"></i>
+              <div>
+                <div class="result-label">Recommended Crop</div>
+                <div class="result-value">${recommendedCrop}</div>
+              </div>
+            </div>
+            
+            <div class="result-item">
+              <div class="result-label">Season</div>
+              <div class="result-value">${document.getElementById('season').value}</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Soil Properties Analyzed</div>
+              <div class="result-value">NPK Levels & pH</div>
+            </div>
+
+            <div class="result-item">
+              <div class="result-label">Status</div>
+              <div class="result-value">Recommendation Generated</div>
+            </div>
+          </div>
+        `;
+
+        resultContainer.innerHTML = resultHTML;
+        
+        // Safely set seed form if container exists
+        const seedContainer = document.getElementById('seedRecommendationContainer');
+        if (seedContainer) {
+          seedContainer.style.display = 'block';
+        }
+        
+        const seedCropSelect = document.getElementById('seedCrop');
+        if (seedCropSelect) {
+          seedCropSelect.value = recommendedCrop;
+        }
+        
+        app.showAlert(alertContainer, 'Recommendation generated successfully!', 'success');
+      } catch (error) {
+        resultContainer.innerHTML = '';
+        app.showAlert(alertContainer, 'Failed to get recommendation. Try again.', 'danger');
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+
+    document.getElementById('seedForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const seedAlertContainer = document.getElementById('seedAlertContainer');
+      const seedResultContainer = document.getElementById('seedResultContainer');
+      
+      // Seed marketplace coming soon
+      const comingSoonHTML = `
+        <div style="background: #FFF3E0; border: 1px solid #FFB74D; border-radius: 8px; padding: 20px; text-align: center;">
+          <i class="fas fa-hourglass-half" style="font-size: 32px; color: #FF9800; margin-bottom: 10px; display: block;"></i>
+          <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 8px;">Seed Marketplace Coming Soon</div>
+          <div style="color: var(--text-light); font-size: 14px;">We're adding a comprehensive seed catalog. Stay tuned!</div>
+        </div>
+      `;
+      
+      seedResultContainer.innerHTML = comingSoonHTML;
+      app.showAlert(seedAlertContainer, 'Seed marketplace will be available soon!', 'info');
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

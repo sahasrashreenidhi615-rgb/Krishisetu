@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pest Detection - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Pest Detection</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-bug"></i> Pest Detection & Identification
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Select crop and describe symptoms to identify pests and get control recommendations</p>
+
+          <form id="pestForm">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label" for="crop">Affected Crop</label>
+                <select id="crop" name="crop" class="form-select" required>
+                  <option value="">Select Crop</option>
+                  <option value="rice">Rice</option>
+                  <option value="wheat">Wheat</option>
+                  <option value="maize">Maize</option>
+                  <option value="cotton">Cotton</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="symptom">Pest Symptom</label>
+                <select id="symptom" name="symptom" class="form-select" required>
+                  <option value="">Select Symptom</option>
+                  <!-- Rice symptoms -->
+                  <option value="yellow leaves">Yellow Leaves (Rice)</option>
+                  <option value="brown spots">Brown Spots (Rice)</option>
+                  <option value="yellowing">Yellowing (Rice)</option>
+                  <option value="white powder">White Powder (Powdery Mildew)</option>
+                  <!-- Wheat symptoms -->
+                  <option value="rust">Rust (Wheat)</option>
+                  <!-- Maize symptoms -->
+                  <option value="wilting">Wilting (Maize)</option>
+                  <option value="yellow streaks">Yellow Streaks (Maize)</option>
+                  <!-- Cotton symptoms -->
+                  <option value="leaf curl">Leaf Curl (Cotton)</option>
+                  <option value="chewing insects">Chewing Insects Damage (Cotton)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-magnifying-glass"></i> Identify Pest
+              </button>
+              <button type="reset" class="btn btn-outline">
+                <i class="fas fa-redo"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="resultContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('pest');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+    });
+
+    document.getElementById('pestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertContainer = document.getElementById('alertContainer');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const resultContainer = document.getElementById('resultContainer');
+      
+      const crop = document.getElementById('crop').value;
+      const symptom = document.getElementById('symptom').value;
+
+      if (!crop || !symptom) {
+        app.showAlert(alertContainer, 'Please select crop and symptom', 'danger');
+        return;
+      }
+
+      setButtonLoading(submitBtn, true);
+      app.showLoading(resultContainer);
+
+      const formData = { crop, symptom };
+
+      try {
+        const response = await app.apiCall('/pest/recommend', 'POST', formData);
+
+        if (response?.pest) {
+          const resultHTML = `
+            <div class="result-section">
+              <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <i class="fas fa-bug" style="font-size: 32px; color: #E74C3C; margin-right: 15px;"></i>
+                <div style="flex: 1;">
+                  <div class="result-label">Pest Identified</div>
+                  <div class="result-value">${response.pest}</div>
+                </div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-label">Recommended Solution</div>
+                <div class="result-value">${response.solution || 'Consult an expert for specific treatment'}</div>
+              </div>
+
+              <div class="result-item" style="background: #FFF3E0; padding: 15px; border-radius: 8px;">
+                <div style="font-size: 14px; color: var(--text-dark);">
+                  <i class="fas fa-info-circle" style="margin-right: 8px; color: #FF9800;"></i>
+                  For detailed guidance on pest management, consider consulting with an agricultural expert.
+                </div>
+              </div>
+            </div>
+          `;
+          resultContainer.innerHTML = resultHTML;
+          app.showAlert(alertContainer, 'Pest identified successfully!', 'success');
+        } else {
+          const resultHTML = `
+            <div class="result-section">
+              <div style="padding: 20px; background: #F3E5F5; border-radius: 8px; text-align: center;">
+                <i class="fas fa-search" style="font-size: 32px; color: #7C4DFF; margin-bottom: 10px; display: block;"></i>
+                <div style="color: #5E35B1; font-weight: 600;">No Known Pest Match</div>
+                <div style="color: #7C4DFF; font-size: 14px; margin-top: 8px;">
+                  This combination of crop and symptom doesn't match known pest patterns. Please contact an expert or try different symptom selection.
+                </div>
+              </div>
+            </div>
+          `;
+          resultContainer.innerHTML = resultHTML;
+        }
+      } catch (error) {
+        resultContainer.innerHTML = '';
+        app.showAlert(alertContainer, 'Error analyzing pest. Please try again.', 'danger');
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

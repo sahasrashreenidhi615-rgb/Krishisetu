@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link active" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Equipment & Tools</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="card" style="margin-bottom: 30px;">
+          <div class="card-title">
+            <i class="fas fa-tools"></i> Agricultural Equipment Catalog
+          </div>
+          <p style="color: var(--text-light); margin-bottom: 25px;">Browse and purchase recommended agricultural equipment</p>
+
+          <form id="filterForm">
+            <div class="grid grid-3">
+              <div class="form-group">
+                <label class="form-label" for="category">Category</label>
+                <select id="category" name="category" class="form-select">
+                  <option value="">All Categories</option>
+                  <option value="tractor">Tractors</option>
+                  <option value="plow">Plows</option>
+                  <option value="sprayer">Sprayers</option>
+                  <option value="harvester">Harvesters</option>
+                  <option value="seeder">Seeders</option>
+                  <option value="pump">Water Pumps</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="budget">Budget Range</label>
+                <select id="budget" name="budget" class="form-select">
+                  <option value="">All Prices</option>
+                  <option value="0-50000">Below ₹50,000</option>
+                  <option value="50000-150000">₹50k - ₹1.5L</option>
+                  <option value="150000-500000">₹1.5L - ₹5L</option>
+                  <option value="500000">Above ₹5L</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="search">Search Equipment</label>
+                <input type="text" id="search" name="search" class="form-input" placeholder="Search...">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">
+              <i class="fas fa-filter"></i> Apply Filters
+            </button>
+          </form>
+        </div>
+
+        <div id="equipmentContainer" class="grid grid-3">
+          <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--text-light);">
+            <i class="fas fa-spinner" style="font-size: 32px; display: block; margin-bottom: 15px;"></i>
+            Loading equipment...
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('equipment');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+      loadEquipment();
+    });
+
+    async function loadEquipment() {
+      const container = document.getElementById('equipmentContainer');
+      
+      try {
+        const response = await app.apiCall('/equipment/list', 'GET');
+        const equipments = Array.isArray(response) ? response : (response.equipment || []);
+
+        if (equipments.length === 0) {
+          container.innerHTML = '<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--text-light);">No equipment available</div>';
+          return;
+        }
+
+        container.innerHTML = equipments.map(eq => `
+          <div class="equipment-card">
+            <div style="width: 100%; height: 200px; background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-gold) 100%); display: flex; align-items: center; justify-content: center; color: white;">
+              <i class="fas ${getEquipmentIcon(eq.category)}" style="font-size: 48px;"></i>
+            </div>
+            <div class="equipment-content">
+              <div class="equipment-name">${eq.name || 'Equipment'}</div>
+              <div style="color: var(--primary-green); font-weight: 700; font-size: 18px; margin: 10px 0;">₹${(eq.price || 50000).toLocaleString('en-IN')}</div>
+              <div style="color: var(--text-light); font-size: 13px; margin-bottom: 15px; line-height: 1.5;">${eq.description || 'High quality agricultural equipment'}</div>
+              <div class="equipment-actions">
+                ${eq.youtube_link ? `<a href="${eq.youtube_link}" target="_blank" class="btn-video">
+                  <i class="fas fa-play"></i> Demo
+                </a>` : ''}
+                <button class="btn-buy" onclick="buyEquipment('${eq.id || eq.name}')">
+                  <i class="fas fa-shopping-cart"></i> Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        loadMockEquipment();
+      }
+    }
+
+    function loadMockEquipment() {
+      const container = document.getElementById('equipmentContainer');
+      const mockEquipment = [
+        { name: 'Power Tiller', price: 85000, category: 'tractor', desc: 'Compact and efficient for small farms' },
+        { name: 'Electric Sprayer', price: 12500, category: 'sprayer', desc: '15L capacity with adjustable nozzle' },
+        { name: 'Submersible Pump', price: 25000, category: 'pump', desc: '1 HP, 1000 L/hour capacity' },
+        { name: 'Seed Drill', price: 35000, category: 'seeder', desc: 'Double row precision seed drill' },
+        { name: 'Digital Scale', price: 5500, category: 'tools', desc: 'Portable weighing solution' },
+        { name: 'Wheelbarrow', price: 3500, category: 'tools', desc: '80L capacity heavy duty' }
+      ];
+
+      container.innerHTML = mockEquipment.map(eq => `
+        <div class="equipment-card">
+          <div style="width: 100%; height: 200px; background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-gold) 100%); display: flex; align-items: center; justify-content: center; color: white;">
+            <i class="fas ${getEquipmentIcon(eq.category)}" style="font-size: 48px;"></i>
+          </div>
+          <div class="equipment-content">
+            <div class="equipment-name">${eq.name}</div>
+            <div style="color: var(--primary-green); font-weight: 700; font-size: 18px; margin: 10px 0;">₹${eq.price.toLocaleString('en-IN')}</div>
+            <div style="color: var(--text-light); font-size: 13px; margin-bottom: 15px; line-height: 1.5;">${eq.desc}</div>
+            <div class="equipment-actions">
+              <button class="btn-video" onclick="playDemo('${eq.name}')">
+                <i class="fas fa-play"></i> Demo
+              </button>
+              <button class="btn-buy" onclick="buyEquipment('${eq.name}')">
+                <i class="fas fa-shopping-cart"></i> Buy
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getEquipmentIcon(category) {
+      const icons = {
+        'tractor': 'fa-tractor',
+        'plow': 'fa-fan',
+        'sprayer': 'fa-spray-can',
+        'harvester': 'fa-combine',
+        'seeder': 'fa-leaf',
+        'pump': 'fa-water',
+        'tools': 'fa-tools'
+      };
+      return icons[category] || 'fa-tools';
+    }
+
+    function buyEquipment(name) {
+      alert(`Proceeding to buy: ${name}\n\nYou will be redirected to our partner stores.`);
+    }
+
+    function playDemo(name) {
+      alert(`Demo video for: ${name}\n\nOpening YouTube...`);
+    }
+
+    document.getElementById('filterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadEquipment();
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

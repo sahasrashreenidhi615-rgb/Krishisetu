@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - KrishiSetu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.jpeg" alt="KrishiSetu Logo" class="sidebar-logo">
+        <div class="logo-text">🌾 KrishiSetu</div>
+      </div>
+
+      <div class="sidebar-body">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-link active" data-page="dashboard">
+              <i class="fas fa-home"></i>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="crop">
+              <i class="fas fa-leaf"></i>
+              <span class="nav-label">Crop Recommendation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="disease">
+              <i class="fas fa-virus"></i>
+              <span class="nav-label">Disease Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="pest">
+              <i class="fas fa-bug"></i>
+              <span class="nav-label">Pest Detection</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="fertilizer">
+              <i class="fas fa-droplet"></i>
+              <span class="nav-label">Fertilizer</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="market">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-label">Market</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="equipment">
+              <i class="fas fa-tools"></i>
+              <span class="nav-label">Equipment</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="schemes">
+              <i class="fas fa-file-contract"></i>
+              <span class="nav-label">Schemes</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="soil">
+              <i class="fas fa-earth-americas"></i>
+              <span class="nav-label">Soil Analysis</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="weather">
+              <i class="fas fa-cloud"></i>
+              <span class="nav-label">Weather</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-page="expert-queries">
+              <i class="fas fa-comments"></i>
+              <span class="nav-label">Expert Queries</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="topbar-title">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <div class="notification-badge">3</div>
+          </div>
+          <div class="profile-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="dashboardContent">
+          <h1 style="font-size: 28px; color: var(--primary-green); margin-bottom: 30px;">
+            Welcome back, <span id="userName">Farmer</span>!
+          </h1>
+
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-icon">🌾</div>
+              <div class="stat-label">Active Crops</div>
+              <div class="stat-value" id="statCrops">3</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⚠️</div>
+              <div class="stat-label">Alerts</div>
+              <div class="stat-value" id="statAlerts">2</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📊</div>
+              <div class="stat-label">Yield Rate</div>
+              <div class="stat-value" id="statYield">87%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💰</div>
+              <div class="stat-label">Market Value</div>
+              <div class="stat-value" id="statMarket">₹2.5L</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 30px;">
+            <div class="card">
+              <div class="card-title">
+                <i class="fas fa-exclamation-circle"></i> Recent Alerts
+              </div>
+              <div id="alertsList">
+                <div style="padding: 20px; text-align: center; color: var(--text-light);">
+                  No recent alerts
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i class="fas fa-check-circle"></i> Quick Actions
+              </div>
+              <div style="display: grid; gap: 10px;">
+                <button class="btn btn-primary" onclick="window.location.href='crop.html'" style="width: 100%; justify-content: center;">
+                  <i class="fas fa-leaf"></i> Crop Recommendation
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='disease.html'" style="width: 100%; justify-content: center;">
+                  <i class="fas fa-virus"></i> Detect Disease
+                </button>
+                <button class="btn btn-outline" onclick="window.location.href='market.html'" style="width: 100%; justify-content: center;">
+                  <i class="fas fa-chart-line"></i> Check Market
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 30px;">
+            <div class="card-title">
+              <i class="fas fa-calendar"></i> Upcoming Tasks
+            </div>
+            <div id="tasksList">
+              <div style="padding: 20px; text-align: center; color: var(--text-light);">
+                No upcoming tasks
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('userName') || 'Farmer';
+      document.getElementById('userName').textContent = userName;
+      
+      setActiveNav('dashboard');
+      attachNavigation();
+      attachHamburger();
+      attachLogout();
+      app.attachNotification();
+      app.attachProfileIcon();
+    });
+  </script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

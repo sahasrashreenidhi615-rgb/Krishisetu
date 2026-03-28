@@ -119,51 +119,47 @@ def _parse_numeric_fields(payload: dict):
 @ai_bp.post("/crop-recommendation")
 def crop_recommendation():
     try:
+        data = request.json or {}
+        
+        # Get username from session
         username = session.get("username")
         if not username:
             return json_error("Authentication required", 401)
 
-        # Fetch farmer_id by username
         from db import get_db_connection
 
         conn = get_db_connection()
         with conn.cursor() as cur:
+            # Try to fetch soil data from farmer profile
             cur.execute("SELECT farmer_id FROM farmers WHERE username=%s LIMIT 1", (username,))
             farmer = cur.fetchone()
-            if not farmer:
-                return jsonify({"success": False, "message": "Please create farmer profile first"}), 400
+            
+            soil_row = None
+            if farmer:
+                farmer_id = farmer.get("farmer_id")
+                cur.execute("SELECT * FROM soil_data WHERE farmer_id=%s LIMIT 1", (farmer_id,))
+                soil_row = cur.fetchone()
 
-            farmer_id = farmer.get("farmer_id")
+        # Use provided form inputs OR soil_row data with fallback defaults
+        nitrogen = data.get("nitrogen") or (soil_row.get("nitrogen") if soil_row else 90)
+        phosphorus = data.get("phosphorus") or (soil_row.get("phosphorus") if soil_row else 40)
+        potassium = data.get("potassium") or (soil_row.get("potassium") if soil_row else 40)
+        soil_ph = data.get("ph") or (soil_row.get("soil_ph") if soil_row else 6.5)
+        temperature = data.get("temperature") or 25.0
+        humidity = data.get("humidity") or 60.0
+        rainfall = data.get("rainfall") or 100.0
 
-            cur.execute("SELECT * FROM soil_data WHERE farmer_id=%s LIMIT 1", (farmer_id,))
-            soil_row = cur.fetchone()
-
-        if not soil_row:
-            return (
-                jsonify(
-                    {
-                        "success": False,
-                        "message": "Soil data not found. Please add soil data first",
-                    }
-                ),
-                400,
-            )
-
-        # Prepare model input using DB values + defaults.
-        # Order must match _FEATURES:
-        # nitrogen, phosphorus, potassium, temperature, humidity, ph, rainfall
+        # Prepare model input
         X = np.array(
-            [
-                [
-                    float(soil_row.get("nitrogen")),
-                    float(soil_row.get("phosphorus")),
-                    float(soil_row.get("potassium")),
-                    25.0,  # default temperature
-                    60.0,  # default humidity
-                    float(soil_row.get("soil_ph")),  # ph comes from soil_ph
-                    100.0,  # default rainfall
-                ]
-            ],
+            [[
+                float(nitrogen),
+                float(phosphorus),
+                float(potassium),
+                float(temperature),
+                float(humidity),
+                float(soil_ph),
+                float(rainfall)
+            ]],
             dtype=float,
         )
 
@@ -171,7 +167,7 @@ def crop_recommendation():
         model = load_or_train_model()
         pred = model.predict(X)[0]
 
-        return jsonify({"success": True, "recommended_crop": str(pred)}), 200
+        return jsonify({"success": True, "data": {"crop": str(pred)}}), 200
 
     except Exception as e:
         return json_error("Crop recommendation failed", 500, error=str(e))
