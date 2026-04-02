@@ -36,7 +36,7 @@ class KrishiSetu {
 
   attachNotification() {
     const notifIcon = document.querySelector('.notification-icon');
-    if (!notifIcon) return; // Guard: element must exist
+    if (!notifIcon) return;
     
     notifIcon.addEventListener('click', () => {
       try {
@@ -70,7 +70,7 @@ class KrishiSetu {
 
   attachNavigation() {
     const navLinks = document.querySelectorAll('.nav-link');
-    if (!navLinks.length) return; // Guard: nav links must exist
+    if (!navLinks.length) return;
     
     navLinks.forEach(link => {
       link.addEventListener('click', (e) => {
@@ -95,13 +95,12 @@ class KrishiSetu {
   }
 
   navigate(page) {
-    if (!page) return; // Guard: page must be defined
+    if (!page) return;
     window.location.href = `${page}.html`;
   }
 
   async logout() {
     try {
-      // Call backend to destroy session
       const response = await fetch(`${this.apiBase}/auth/logout`, {
         method: 'POST',
         credentials: 'include'
@@ -114,11 +113,8 @@ class KrishiSetu {
       console.warn('Logout API error:', e.message);
     }
     
-    // Clear all stored data
     localStorage.clear();
     sessionStorage.clear();
-    
-    // Redirect to login (already in pages directory)
     window.location.href = 'login.html';
   }
 
@@ -174,20 +170,12 @@ class KrishiSetu {
 // Initialize on load
 const app = new KrishiSetu();
 
-// Global wrapper functions for page compatibility
-function attachNavigation() {
-  app.attachNavigation();
-}
+// Global wrapper functions
+function attachNavigation() { app.attachNavigation(); }
+function attachHamburger() { app.attachHamburger(); }
+function attachLogout() { app.attachLogout(); }
 
-function attachHamburger() {
-  app.attachHamburger();
-}
-
-function attachLogout() {
-  app.attachLogout();
-}
-
-// Utility: Disable button while loading
+// Utilities
 function setButtonLoading(btn, isLoading) {
   if (isLoading) {
     btn.disabled = true;
@@ -200,7 +188,6 @@ function setButtonLoading(btn, isLoading) {
   }
 }
 
-// Utility: Form validation
 function validateForm(formElement) {
   const requiredFields = formElement.querySelectorAll('[required]');
   for (let field of requiredFields) {
@@ -212,16 +199,153 @@ function validateForm(formElement) {
   return true;
 }
 
-// Utility: Clear form
 function clearForm(formElement) {
   formElement.reset();
   const previews = formElement.querySelectorAll('img.image-preview');
   previews.forEach(p => p.remove());
 }
 
-// Utility: Match active nav item
 function setActiveNav(pageId) {
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
   const active = document.querySelector(`[data-page="${pageId}"]`);
   if (active) active.classList.add('active');
 }
+
+function displayRecommendation(data) {
+  const resultDiv = document.querySelector("#result");
+  if (!resultDiv || !data) return;
+
+  const fertilizerValue = Array.isArray(data.fertilizer)
+    ? data.fertilizer.join(", ")
+    : (data.fertilizer ?? "");
+
+  let html = `
+    <h3>🌱 Recommendation Result</h3>
+    <p><b>Crop:</b> ${data.crop || ""}</p>
+    <p><b>Fertilizer:</b> ${fertilizerValue}</p>
+  `;
+
+  if (Array.isArray(data.seeds) && data.seeds.length > 0) {
+    html += `<p><b>Seeds:</b> ${data.seeds.join(", ")}</p>`;
+  }
+
+  html += `
+    <button id="askExpertBtn" class="btn btn-secondary" style="margin-top: 12px;">Ask Expert</button>
+    <div id="expertStatus" style="margin-top:10px; color: var(--text-light);"></div>
+  `;
+
+  resultDiv.innerHTML = html;
+
+  const askExpertBtn = document.querySelector("#askExpertBtn");
+  if (askExpertBtn) {
+    askExpertBtn.addEventListener("click", askExpert);
+  }
+}
+
+function getRecommendation(event) {
+  if (event) event.preventDefault();
+
+  console.log("Get Recommendation clicked");
+
+  const selectedCrop = document.querySelector("#crop")?.value || "";
+  const selectedLocation = document.querySelector("#location")?.value || "";
+  const selectedMode = document.querySelector("#mode")?.value || "new";
+  const resultDiv = document.querySelector("#result");
+
+  if (resultDiv) {
+    resultDiv.innerHTML = "⏳ Processing...";
+  }
+
+  const payload = {
+    crop: selectedCrop || "",
+    location: selectedLocation || "",
+    mode: selectedMode || "new"
+  };
+
+  fetch("http://127.0.0.1:5000/recommendation/full", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials: "include",
+    body: JSON.stringify(payload)
+  })
+    .then(res => res.json())
+    .then(data => {
+      console.log("Recommendation Response:", data);
+      window.latestRecommendation = data;
+      if (data) {
+        displayRecommendation(data);
+      }
+    })
+    .catch(err => {
+      console.error("Recommendation Error:", err);
+      if (resultDiv) {
+        resultDiv.innerHTML = "❌ Server error. Please try again.";
+      }
+    });
+}
+
+function askExpert() {
+  console.log("Ask Expert clicked");
+
+  if (!window.latestRecommendation) {
+    console.error("No recommendation data available");
+    return;
+  }
+
+  const rec = window.latestRecommendation;
+  const fertilizerValue = Array.isArray(rec.fertilizer)
+    ? rec.fertilizer.join(", ")
+    : (rec.fertilizer ?? "");
+
+  const payload = {
+    crop: rec.crop || "",
+    location: rec.location || "",
+    mode: rec.mode || "",
+    fertilizer: fertilizerValue,
+    query_text: `Crop: ${rec.crop || ""} | Location: ${rec.location || ""} | Mode: ${rec.mode || ""} | Fertilizer: ${fertilizerValue}`
+  };
+
+  fetch("http://127.0.0.1:5000/expert/query", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials: "include",
+    body: JSON.stringify(payload)
+  })
+    .then(res => res.json())
+    .then(data => {
+      console.log("Expert Response:", data);
+      const expertStatus = document.querySelector("#expertStatus");
+      if (expertStatus) {
+        expertStatus.innerHTML = data?.success
+          ? "✅ Query sent to expert successfully."
+          : `❌ ${data?.message || "Failed to send query."}`;
+      }
+    })
+    .catch(err => {
+      console.error("Expert Error:", err);
+      const expertStatus = document.querySelector("#expertStatus");
+      if (expertStatus) {
+        expertStatus.innerHTML = "❌ Failed to send query.";
+      }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const recommendationForm = document.querySelector("#recommendationForm");
+  const getRecommendationBtn = document.querySelector("#getRecommendationBtn");
+  const askExpertBtn = document.querySelector("#askExpertBtn");
+
+  if (recommendationForm) {
+    recommendationForm.addEventListener("submit", getRecommendation);
+  } else if (getRecommendationBtn) {
+    getRecommendationBtn.addEventListener("click", getRecommendation);
+  }
+
+  if (askExpertBtn) {
+    askExpertBtn.addEventListener("click", askExpert);
+  }
+});

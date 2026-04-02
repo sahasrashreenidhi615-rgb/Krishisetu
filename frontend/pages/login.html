@@ -51,12 +51,12 @@
 
       <form id="loginForm">
 
-        <!-- EMAIL -->
+        <!-- USERNAME -->
          <div class="form-group">
-          <label class="form-label">Email</label>
+          <label class="form-label">Username</label>
           <div class="input-group">
-            <input type="email" id="email" class="form-input" placeholder="Enter email" required>
-            <i class="fas fa-envelope input-icon"></i>
+            <input type="text" id="username" class="form-input" placeholder="Enter username" required>
+            <i class="fas fa-user input-icon"></i>
           </div>
         </div>
 
@@ -99,13 +99,13 @@
 document.getElementById('loginForm').addEventListener('submit', async function(e) {
   e.preventDefault();
 
-  const email = document.getElementById('email').value;
+  const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
 
   const alertContainer = document.getElementById('alertContainer');
   const submitBtn = document.querySelector('button[type="submit"]');
 
-  if (!email || !password) {
+  if (!username || !password) {
     app.showAlert(alertContainer, 'Please fill all fields', 'danger');
     return;
   }
@@ -118,7 +118,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify({
-        email: email,
+        username: username,
         password: password
       })
     });
@@ -131,7 +131,12 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
       app.showAlert(alertContainer, 'Login successful!', 'success');
 
       setTimeout(() => {
-        window.location.href = 'dashboard.html';
+        const role = data.data.role;
+        if (role === "Expert") {
+          window.location.href = "../expert-dashboard.html";
+        } else {
+          window.location.href = "dashboard.html";
+        }
       }, 1000);
 
     } else {

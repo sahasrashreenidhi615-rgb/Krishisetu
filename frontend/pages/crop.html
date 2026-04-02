@@ -164,6 +164,11 @@
                   <option value="summer">Summer</option>
                 </select>
               </div>
+
+              <div class="form-group">
+                <label class="form-label" for="location">Location</label>
+                <input type="text" id="location" name="location" class="form-input" placeholder="District, State" required>
+              </div>
             </div>
 
             <div id="alertContainer"></div>
@@ -190,9 +195,9 @@
 
             <form id="seedForm">
               <div class="form-group">
-                <label class="form-label" for="seedCrop">Crop</label>
+                <label class="form-label" for="seedCrop">Seed Variety</label>
                 <select id="seedCrop" name="seedCrop" class="form-select" required>
-                  <option value="">Select Crop</option>
+                  <option value="">Select Seed</option>
                 </select>
               </div>
 
@@ -231,22 +236,63 @@
       setButtonLoading(submitBtn, true);
       app.showLoading(resultContainer);
 
-      const formData = {
-        nitrogen: parseFloat(document.getElementById('nitrogen').value),
-        phosphorus: parseFloat(document.getElementById('phosphorus').value),
-        potassium: parseFloat(document.getElementById('potassium').value),
-        ph: parseFloat(document.getElementById('ph').value),
-        temperature: parseFloat(document.getElementById('temperature').value),
-        humidity: parseFloat(document.getElementById('humidity').value),
-        rainfall: parseFloat(document.getElementById('rainfall').value),
-        season: document.getElementById('season').value
+      const payload = {
+        mode: "new",
+        location: document.getElementById("location").value,
+        nitrogen: parseFloat(document.getElementById("nitrogen").value),
+        phosphorus: parseFloat(document.getElementById("phosphorus").value),
+        potassium: parseFloat(document.getElementById("potassium").value),
+        ph: parseFloat(document.getElementById("ph").value),
+        temperature: parseFloat(document.getElementById("temperature").value),
+        humidity: parseFloat(document.getElementById("humidity").value),
+        rainfall: parseFloat(document.getElementById("rainfall").value),
       };
 
       try {
-        const response = await app.apiCall('/ai/crop-recommendation', 'POST', formData);
+        const response = await app.apiCall('/recommendation/full', 'POST', payload);
         
-        // Safely extract crop from all possible response formats
-        const recommendedCrop = response?.data?.crop || response?.data?.recommended_crop || response?.crop || response?.recommended_crop || 'No result';
+        const result = response?.data || {};
+        const recommendedCrop = result?.crop || "No result";
+        const seeds = result?.seeds || [];
+        const fertilizers = result?.fertilizer || [];
+
+        const fertilizersHTML = fertilizers.length
+          ? fertilizers.map(
+              (fert, idx) => `
+              <div class="result-item">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div class="result-label">Fertilizer ${idx + 1}</div>
+                    <div class="result-value">${fert}</div>
+                  </div>
+                  <span class="scheme-badge" style="background: var(--primary-green); color: white; padding: 6px 12px; border-radius: 4px;">Recommended</span>
+                </div>
+              </div>
+            `
+            ).join("")
+          : `
+              <div class="result-item" style="background: #E8F5E9;">
+                <div class="result-label">Fertilizer</div>
+                <div class="result-value">No additional fertilizer needed</div>
+              </div>
+            `;
+
+        const seedListHTML = seeds.length
+          ? seeds.map(
+              (s, idx) => `
+                <div class="result-item">
+                  <div class="result-label">Seed ${idx + 1}</div>
+                  <div class="result-value">${s}</div>
+                </div>
+              `
+            ).join("")
+          : `
+              <div class="result-item" style="background: #FFF3E0;">
+                <div class="result-label">Seeds</div>
+                <div class="result-value">No seeds found</div>
+              </div>
+            `;
+
         const resultHTML = `
           <div class="result-section">
             <div style="display: flex; align-items: center; margin-bottom: 20px;">
@@ -271,12 +317,19 @@
               <div class="result-label">Status</div>
               <div class="result-value">Recommendation Generated</div>
             </div>
+
+            <div class="result-item" style="margin-top: 15px;">
+              <div class="result-label">Fertilizer Recommendations</div>
+              <div class="result-value">${fertilizers.length} Needed</div>
+            </div>
+
+            ${fertilizersHTML}
           </div>
         `;
 
         resultContainer.innerHTML = resultHTML;
         
-        // Safely set seed form if container exists
+        // Show seeds (from pipeline response)
         const seedContainer = document.getElementById('seedRecommendationContainer');
         if (seedContainer) {
           seedContainer.style.display = 'block';
@@ -284,7 +337,15 @@
         
         const seedCropSelect = document.getElementById('seedCrop');
         if (seedCropSelect) {
-          seedCropSelect.value = recommendedCrop;
+          seedCropSelect.innerHTML = `<option value="">Select Seed</option>` + seeds
+            .map(s => `<option value="${s}">${s}</option>`)
+            .join("");
+          seedCropSelect.value = seeds[0] || "";
+        }
+
+        const seedResultContainer = document.getElementById('seedResultContainer');
+        if (seedResultContainer) {
+          seedResultContainer.innerHTML = seedListHTML;
         }
         
         app.showAlert(alertContainer, 'Recommendation generated successfully!', 'success');
@@ -302,15 +363,7 @@
       const seedResultContainer = document.getElementById('seedResultContainer');
       
       // Seed marketplace coming soon
-      const comingSoonHTML = `
-        <div style="background: #FFF3E0; border: 1px solid #FFB74D; border-radius: 8px; padding: 20px; text-align: center;">
-          <i class="fas fa-hourglass-half" style="font-size: 32px; color: #FF9800; margin-bottom: 10px; display: block;"></i>
-          <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 8px;">Seed Marketplace Coming Soon</div>
-          <div style="color: var(--text-light); font-size: 14px;">We're adding a comprehensive seed catalog. Stay tuned!</div>
-        </div>
-      `;
-      
-      seedResultContainer.innerHTML = comingSoonHTML;
+      // Keep already-rendered seeds; just inform that details/order UI is coming soon.
       app.showAlert(seedAlertContainer, 'Seed marketplace will be available soon!', 'info');
     });
   </script>

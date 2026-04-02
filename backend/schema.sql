@@ -98,3 +98,18 @@ CREATE TABLE IF NOT EXISTS activity_schedule (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+ALTER TABLE soil_data ADD location VARCHAR(100);
+
+CREATE TABLE IF NOT EXISTS recommendations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    crop VARCHAR(50),
+    seeds TEXT,
+    fertilizer TEXT,
+    location VARCHAR(100),
+    mode VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+);
+
+-- Expert queries support
+ALTER TABLE expert_queries ADD COLUMN reply TEXT;

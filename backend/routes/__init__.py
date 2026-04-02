@@ -13,6 +13,7 @@ from .market import market_bp
 from .schemes import schemes_bp
 from .disease_alert import disease_alert_bp
 from .equipment import equipment_bp
+from .recommendation import recommendation_bp
 
 def register_blueprints(app):
     app.register_blueprint(auth_bp, url_prefix="/auth")
@@ -30,3 +31,4 @@ def register_blueprints(app):
     app.register_blueprint(schemes_bp, url_prefix="/schemes")
     app.register_blueprint(disease_alert_bp, url_prefix="/disease")
     app.register_blueprint(equipment_bp, url_prefix="/equipment")
+    app.register_blueprint(recommendation_bp, url_prefix="/recommendation")

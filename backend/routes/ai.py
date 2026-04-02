@@ -116,6 +116,113 @@ def _parse_numeric_fields(payload: dict):
     return np.array(values, dtype=float).reshape(1, -1), None, None
 
 
+def _is_crop_query(message: str) -> bool:
+    text = str(message or "").lower()
+    crop_terms = [
+        "crop",
+        "predict",
+        "prediction",
+        "recommend",
+        "recommendation",
+        "soil",
+        "nitrogen",
+        "phosphorus",
+        "potassium",
+        "rainfall",
+        "ph",
+        "humidity",
+    ]
+    return any(term in text for term in crop_terms)
+
+
+def _rule_based_reply(message: str) -> tuple[str, str]:
+    text = str(message or "").strip().lower()
+    if not text:
+        return "Please ask a question so I can help you.", "low"
+    if any(k in text for k in ["hello", "hi", "hey"]):
+        return "Hello! I can help with crop, soil, weather, pest, and fertilizer guidance.", "high"
+    if any(k in text for k in ["weather", "rain", "temperature"]):
+        return "For weather-based planning, check forecast before irrigation and spraying.", "high"
+    if any(k in text for k in ["pest", "insect", "bug"]):
+        return "Inspect leaves early morning and use integrated pest management to reduce loss.", "high"
+    if any(k in text for k in ["fertilizer", "nutrient", "urea", "dap"]):
+        return "Apply fertilizer based on soil test values and split nitrogen doses for better uptake.", "high"
+    return "I can assist with agriculture topics. Ask about crop prediction, pests, weather, or soil care.", "low"
+
+
+def _escalate_to_expert_queries(query_text: str) -> bool:
+    """
+    Insert a pending expert query (same pattern as expert submit_query: farmer_id from session or 1).
+    Does not modify expert routes.
+    """
+    from db import get_db_connection
+
+    try:
+        conn = get_db_connection()
+        farmer_id = None
+        username = session.get("username")
+        if username:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT farmer_id FROM farmers WHERE username=%s LIMIT 1",
+                    (username,),
+                )
+                row = cur.fetchone()
+                if row:
+                    farmer_id = row.get("farmer_id")
+        if not farmer_id:
+            farmer_id = 1
+
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO expert_queries (farmer_id, expert_id, query_text, query_date, status)
+                VALUES (%s, NULL, %s, NOW(), 'Pending')
+                """,
+                (farmer_id, query_text),
+            )
+        return True
+    except Exception:
+        return False
+
+
+@ai_bp.post("/chatbot")
+@ai_bp.post("/api/chatbot")
+def chatbot():
+    try:
+        data = request.get_json(silent=True) or {}
+        message = str(data.get("message") or "").strip()
+        if not message:
+            return jsonify({"reply": "message is required", "confidence": "low"}), 400
+
+        if _is_crop_query(message):
+            model = load_or_train_model()
+            # Basic chatbot prediction uses safe defaults when no structured features are provided.
+            X = np.array([[90.0, 40.0, 40.0, 25.0, 60.0, 6.5, 100.0]], dtype=float)
+            pred = model.predict(X)[0]
+            return jsonify(
+                {
+                    "reply": f"Based on current default conditions, the suggested crop is {pred}.",
+                    "confidence": "high",
+                    "escalated": False,
+                }
+            ), 200
+
+        reply, confidence = _rule_based_reply(message)
+        if confidence == "low":
+            escalated = _escalate_to_expert_queries(message)
+            return jsonify({"reply": reply, "escalated": escalated}), 200
+
+        return jsonify({"reply": reply, "confidence": confidence, "escalated": False}), 200
+    except Exception:
+        return jsonify(
+            {
+                "reply": "I could not process your request right now. Please try again.",
+                "confidence": "low",
+            }
+        ), 500
+
+
 @ai_bp.post("/crop-recommendation")
 def crop_recommendation():
     try:

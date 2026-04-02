@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Expert Dashboard</title>
+    <style>
+      body { font-family: Arial; padding: 20px; }
+      .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-top: 12px; }
+      button { padding: 6px 12px; cursor: pointer; }
+      textarea { width: 100%; height: 70px; }
+      .muted { color: #666; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h2>Expert Dashboard</h2>
+
+    <button onclick="loadQueries()">Load Queries</button>
+    <div class="muted" style="margin-top: 8px;">Responding will set status to <b>Answered</b>.</div>
+
+    <div id="queriesContainer"></div>
+
+    <script>
+      let previousData = [];
+      let firstLoad = true;
+
+      function displayQueries(queries) {
+        const container = document.getElementById("queriesContainer");
+        container.innerHTML = "";
+
+        if (!queries || queries.length === 0) {
+          container.innerHTML = "<p>No queries found.</p>";
+          return;
+        }
+
+        queries.forEach(q => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          if (q.isNew) {
+            card.style.border = "3px solid limegreen";
+            card.style.background = "#eaffea";
+          }
+
+          card.innerHTML = `
+            <p><b>ID:</b> ${q.query_id}</p>
+            <p><strong>Query:</strong> ${q.query_text}</p>
+            <p><strong>Status:</strong> ${q.status}</p>
+            <p><strong>Expert Response:</strong> ${q.expert_response || "Pending..."}</p>
+            <textarea id="reply-${q.query_id}" placeholder="Write reply...">${q.expert_response || ""}</textarea>
+            <button onclick="sendReply(${q.query_id})">Save Reply</button>
+          `;
+
+          container.appendChild(card);
+        });
+      }
+
+      function loadQueries() {
+        fetch("http://127.0.0.1:5000/api/expert/queries")
+          .then(res => {
+            if (res.status === 401) {
+              window.location.href = "pages/login.html";
+              return null;
+            }
+            return res.json();
+          })
+          .then(data => {
+            if (!data || !data.success) return;
+
+            const newData = data.data || [];
+            const hasChanged = JSON.stringify(newData) !== JSON.stringify(previousData);
+            if (!hasChanged) return;
+
+            const oldById = new Map(previousData.map(item => [String(item.query_id), item]));
+            const updatedQueries = newData.map(q => {
+              const old = oldById.get(String(q.query_id));
+              if (old && old.status !== "Answered" && q.status === "Answered") {
+                return { ...q, isNew: true };
+              }
+              return { ...q, isNew: false };
+            });
+
+            previousData = newData;
+            displayQueries(updatedQueries);
+            firstLoad = false;
+          })
+          .catch(err => console.error(err));
+      }
+
+      async function sendReply(id) {
+        const textarea = document.getElementById(`reply-${id}`);
+        const reply = (textarea && textarea.value ? textarea.value : "").trim();
+
+        if (!reply) {
+          alert("Enter response");
+          return;
+        }
+
+        try {
+          const res = await fetch("http://127.0.0.1:5000/api/expert/respond", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              query_id: id,
+              reply: reply
+            })
+          });
+
+          const data = await res.json();
+          alert(data.message || "Response submitted.");
+          await loadQueries();
+        } catch (e) {
+          console.error(e);
+          alert("Failed to submit response.");
+        }
+      }
+
+      setInterval(loadQueries, 10000);
+      window.onload = () => {
+        loadQueries();
+      };
+    </script>
+  </body>
+</html>

@@ -3,8 +3,9 @@ import random
 import secrets
 import bcrypt
 import pymysql
-from flask import Blueprint, current_app, request, session, jsonify
-from db import get_db_connection
+from flask import Blueprint, request, session, jsonify
+from db import get_db_connection, DBConnectionError
+from utils.helpers import json_error, json_ok
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -19,37 +20,46 @@ def _is_valid_email(email):
 
 
 # ================= REGISTER =================
-@auth_bp.route("/register", methods=["POST"])
+@auth_bp.post("/register")
 def register():
-    data = request.json
+    data = request.get_json(silent=True) or {}
 
-    username = data.get("username")
-    email = data.get("email")
-    password = data.get("password")
-    role = data.get("role") or data.get("user_role")
+    username = str(data.get("username") or "").strip()
+    password = str(data.get("password") or "").strip()
+    role = str(data.get("role") or "").strip()
+    if role.lower() in ["farmer", "expert"]:
+        role = role.capitalize()
 
-    if not all([username, email, password, role]):
-        return _json_error("Missing fields", "VALIDATION")
+    if not username or not password or role not in ["Farmer", "Expert"]:
+        return json_error("Invalid input", 400)
 
-    role = role.lower()
-    role = "Farmer" if role == "farmer" else "Expert"
+    try:
+        conn = get_db_connection()
+        with conn.cursor() as cur:
+            cur.execute("SELECT username FROM users WHERE username=%s", (username,))
+            if cur.fetchone():
+                return json_error("User already exists", 400)
 
-    otp = str(secrets.randbelow(999999)).zfill(6)
-    hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+            try:
+                # Preferred minimal schema path.
+                cur.execute(
+                    "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
+                    (username, password, role),
+                )
+            except pymysql.MySQLError:
+                # Backward-compatible path for existing richer schema.
+                email = f"{username}@local.invalid"
+                cur.execute(
+                    "INSERT INTO users (username, email, password, user_role) VALUES (%s, %s, %s, %s)",
+                    (username, email, password, role),
+                )
 
-    conn = get_db_connection()
-    with conn.cursor() as cur:
-        cur.execute("SELECT * FROM users WHERE email=%s", (email,))
-        if cur.fetchone():
-            return _json_error("Email exists", "DUPLICATE")
+        return json_ok("User registered successfully", 200)
 
-        cur.execute("""
-            INSERT INTO users (username, email, password, otp, user_role)
-            VALUES (%s, %s, %s, %s, %s)
-        """, (username, email, hashed, otp, role))
-    
-    conn.commit()
-    return _json_ok("OTP generated", otp=otp)   # TEMP: show OTP
+    except DBConnectionError:
+        return json_error("DB connection failed", 500)
+    except pymysql.MySQLError as e:
+        return json_error("Database error", 500, detail=str(e))
 
 
 # ================= VERIFY OTP =================
@@ -77,38 +87,51 @@ def verify_otp():
 
 
 # ================= LOGIN =================
-@auth_bp.route("/login", methods=["POST"])
+@auth_bp.post("/login")
 def login():
-    data = request.json
-    email = data.get("email")
-    password = data.get("password")
+    data = request.get_json(silent=True) or {}
 
-    conn = get_db_connection()
-    with conn.cursor() as cur:
-        cur.execute("SELECT * FROM users WHERE email=%s", (email,))
-        user = cur.fetchone()
+    username = str(data.get("username") or "").strip()
+    password = str(data.get("password") or "").strip()
 
-        if not user:
-            return _json_error("Invalid credentials", "INVALID", 401)
+    if not username or not password:
+        return json_error("Missing credentials", 400)
 
-        if not bcrypt.checkpw(password.encode(), user["password"].encode()):
-            return _json_error("Invalid credentials", "INVALID", 401)
+    try:
+        conn = get_db_connection()
+        with conn.cursor() as cur:
+            try:
+                cur.execute(
+                    "SELECT username, role FROM users WHERE username=%s AND password=%s",
+                    (username, password),
+                )
+                user = cur.fetchone()
+            except pymysql.MySQLError:
+                cur.execute(
+                    "SELECT username, user_role AS role FROM users WHERE username=%s AND password=%s",
+                    (username, password),
+                )
+                user = cur.fetchone()
 
-        if user["otp"] is not None:
-            return _json_error("Verify OTP first", "OTP_REQUIRED", 403)
+            if not user:
+                return json_error("Invalid username or password", 401)
 
-    session["user_id"] = user["user_id"]
-    session["username"] = user["username"]
-    session["role"] = user["user_role"]
+            session["username"] = user["username"]
+            session["role"] = user["role"]
 
-    return _json_ok("Login success", username=user["username"], role=user["user_role"])
+        return json_ok("Login successful", 200, username=user["username"], role=user["role"])
+
+    except DBConnectionError:
+        return json_error("DB connection failed", 500)
+    except pymysql.MySQLError as e:
+        return json_error("Database error", 500, detail=str(e))
 
 
 # ================= LOGOUT =================
-@auth_bp.route("/logout", methods=["POST"])
+@auth_bp.post("/logout")
 def logout():
     session.clear()
-    return _json_ok("Logout success")
+    return json_ok("Logged out successfully", 200)
 
 
 # ================= FORGOT PASSWORD =================

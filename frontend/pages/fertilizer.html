@@ -133,6 +133,11 @@
               </select>
             </div>
 
+            <div class="form-group">
+              <label class="form-label" for="location">Location</label>
+              <input type="text" id="location" name="location" class="form-input" placeholder="District, State" required>
+            </div>
+
             <div class="grid grid-2">
               <div class="form-group">
                 <label class="form-label" for="nitrogen">Nitrogen Level (mg/kg)</label>
@@ -218,12 +223,20 @@
       app.showLoading(resultContainer);
 
       try {
-        const response = await app.apiCall('/fertilizer/recommend', 'GET');
+        const payload = {
+          mode: "existing",
+          location: document.getElementById("location").value,
+          crop: document.getElementById("crop").value,
+          nitrogen: parseFloat(document.getElementById("nitrogen").value),
+          phosphorus: parseFloat(document.getElementById("phosphorus").value),
+          potassium: parseFloat(document.getElementById("potassium").value),
+        };
 
-        const recommendations = (response?.recommendations || response?.data?.recommendations || []);
-        const message = response?.message || '';
-        
-        if (recommendations.length === 0 && message.includes('healthy')) {
+        const response = await app.apiCall('/recommendation/full', 'POST', payload);
+        const result = response?.data || {};
+        const recommendations = result?.fertilizer || [];
+
+        if (recommendations.length === 0) {
           const resultHTML = `
             <div class="result-section">
               <div style="display: flex; align-items: center; margin-bottom: 20px;">
@@ -271,11 +284,6 @@
             <div class="result-item" style="background: #FFF3E0; padding: 15px; border-radius: 8px;">
               <div class="result-label">Recommendation Note</div>
               <div style="color: var(--text-light); font-size: 14px; margin-top: 8px;">Based on your soil data analysis</div>
-            </div>
-
-            <div class="result-item">
-              <div class="result-label">Application Timeline</div>
-              <div class="result-value">${response.timeline || 'Follow crop calendar'}</div>
             </div>
 
             <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; justify-content: center;">
